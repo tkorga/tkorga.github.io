@@ -18,8 +18,8 @@ export const recruiters = {
   graduation: 'May 2027',
   degree: 'Computer Science, minor in Mathematics, Whitman College',
   gpa: '3.50/4.00',
-  // TODO(Tigistu): booking link (e.g. Calendly). The "Book a call" link appears once this is set.
-  bookCall: '',
+  // Booking link; the "Book a call" link shows while this is set.
+  bookCall: 'https://calendly.com/tigistukorga/30min',
   lookingFor: 'Internships and full-time roles',
   start: 'January 2027',
 
