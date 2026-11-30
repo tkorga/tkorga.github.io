@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: one warm neutral family. RGB triplets so Tailwind can add alpha. */
+:root {
+  --paper: 245 242 236; /* #f5f2ec warm off-white */
+  --ink: 28 27 25; /* #1c1b19 charcoal */
+  --graphite: 74 71 66; /* #4a4742 */
+  --stone: 108 103 95; /* #6c675f, 5:1 on paper for small text */
+  --hairline: 219 213 203; /* #dbd5cb */
+  --shade: 234 229 220; /* #eae5dc */
+  --accent: 150 82 52; /* #965234 muted clay: only the contact form heading and button */
+
+  --font-serif: 'Gelasio'; /* Georgia-style serif, self-hosted so it looks the same everywhere */
+  --font-sans: 'Hanken Grotesk';
+  --font-mono: 'JetBrains Mono';
+
+  --gutter: clamp(20px, 3.2vw, 48px);
+  --nav-h: calc(85px + env(safe-area-inset-top)); /* two rows on phones */
+  color-scheme: light;
+}
+@media (min-width: 768px) {
+  :root {
+    --nav-h: calc(69px + env(safe-area-inset-top));
+  }
+}
+
+/* Dark mode: the same neutral family, inverted. Set by the theme script in layout.tsx. */
+:root[data-theme='dark'] {
+  --paper: 22 21 19; /* #161513 */
+  --ink: 236 232 225; /* #ece8e1 */
+  --graphite: 190 185 177; /* #beb9b1 */
+  --stone: 146 141 133; /* #928d85, 5.6:1 on dark paper */
+  --hairline: 54 52 48; /* #363430 */
+  --shade: 36 35 32; /* #242320 */
+  --accent: 214 150 112; /* #d69670 */
+  color-scheme: dark;
+}
+
+/* Smooth color change while switching themes only (added for ~0.5s by ThemeToggle). */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease !important;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: rgb(var(--paper));
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+  :focus-visible {
+    outline: 1.5px solid rgb(var(--ink));
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+  }
+}
+
+@layer components {
+  .frame {
+    width: 100%;
+    max-width: 1680px;
+    margin-inline: auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  /* wide-tracked uppercase sans, used for the nav and hero labels */
+  .eyebrow {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(var(--graphite));
+    font-weight: 500;
+  }
+  @media (min-width: 375px) {
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+  }
+  /* small uppercase labels */
+  .label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--stone));
+  }
+  /* underline that draws in on hover */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+  .link-rest {
+    background-image: linear-gradient(rgb(var(--hairline)), rgb(var(--hairline))),
+      linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px, 0% 1px;
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 3px;
+  }
+  .link-rest:hover,
+  .link-rest:focus-visible {
+    background-size: 100% 1px, 100% 1px;
+  }
+}
+
+/* Photos and screenshots keep their original colors; only the interface is monochrome. */
+.shot-zoom {
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .shot-zoom {
+  transform: scale(1.012);
+}
+
+/* Instagram-story style ring around the portrait (the one place the interface uses color) */
+.story-ring {
+  background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
+}
+
+/* article body: calm, editorial reading (15–16px, generous line height, ~680px measure) */
+.article-body {
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgb(var(--graphite));
+}
+.article-body > * + * {
+  margin-top: 1.15em;
+}
+.article-body h2 {
+  margin-top: 2em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgb(var(--ink));
+}
+.article-body h3 {
+  margin-top: 1.6em;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgb(var(--ink));
+}
+.article-body a {
+  color: rgb(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--hairline));
+  text-underline-offset: 4px;
+}
+.article-body a:hover {
+  text-decoration-color: rgb(var(--ink));
+}
+.article-body blockquote {
+  margin-block: 1.6em;
+  border-left: 2px solid rgb(var(--ink));
+  padding-left: 1.1em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgb(var(--ink));
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.3em;
+}
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li + li { margin-top: 0.35em; }
+.article-body img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.article-body code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+  background: rgb(var(--shade));
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.article-body pre {
+  overflow-x: auto;
+  background: rgb(var(--shade));
+  padding: 1em;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.article-body pre code { background: none; padding: 0; }
+.article-body hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--hairline));
+  margin-block: 2em;
+}
+@media (max-width: 640px) {
+  .article-body { font-size: 15.5px; }
+}
+
+/* contact dialog */
+.contact-dialog::backdrop {
+  background: rgb(var(--ink) / 0.28);
+}
+.contact-dialog[open] {
+  animation: dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact-dialog[open]::backdrop {
+  animation: backdrop-in 0.5s ease;
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

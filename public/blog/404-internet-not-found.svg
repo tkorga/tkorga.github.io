@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A dotted road crossing open country toward a distant signal on the horizon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe7da"/><stop offset="1" stop-color="#e6d9c4"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a77c"/><stop offset="1" stop-color="#9c7a55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- low hills on the horizon -->
+  <path d="M0 520 C180 470 330 500 470 480 C640 455 760 500 930 470 C1100 440 1250 480 1400 462 C1480 452 1550 470 1600 466 V900 H0Z" fill="#b89366" opacity=".55"/>
+  <path d="M0 560 C220 530 420 560 640 540 C860 520 1080 555 1300 535 C1440 522 1530 540 1600 536 V900 H0Z" fill="url(#land)"/>
+  <!-- the road: fifty miles of dots narrowing toward the horizon -->
+  <g fill="#3b2f25">
+    <circle cx="400" cy="880" r="9"/><circle cx="470" cy="815" r="8"/><circle cx="545" cy="760" r="7.2"/>
+    <circle cx="620" cy="712" r="6.5"/><circle cx="700" cy="672" r="5.8"/><circle cx="780" cy="638" r="5.1"/>
+    <circle cx="858" cy="610" r="4.5"/><circle cx="930" cy="588" r="4"/><circle cx="995" cy="571" r="3.5"/>
+    <circle cx="1052" cy="558" r="3.1"/><circle cx="1100" cy="548" r="2.7"/><circle cx="1140" cy="541" r="2.4"/>
+    <circle cx="1172" cy="536" r="2.1"/><circle cx="1196" cy="532" r="1.9"/>
+  </g>
+  <!-- a lone tower with a faint signal -->
+  <g stroke="#3b2f25" fill="none" stroke-linecap="round">
+    <path d="M1225 530 L1240 440 L1255 530 M1231 495 H1249 M1235 470 H1245" stroke-width="3"/>
+    <path d="M1212 425 A40 40 0 0 1 1268 425" stroke-width="3" opacity=".75"/>
+    <path d="M1196 408 A64 64 0 0 1 1284 408" stroke-width="3" opacity=".5"/>
+    <path d="M1180 391 A88 88 0 0 1 1300 391" stroke-width="3" opacity=".28"/>
+  </g>
+  <circle cx="1240" cy="438" r="5" fill="#3b2f25"/>
+  <!-- sun -->
+  <circle cx="320" cy="250" r="56" fill="#f3c77a" opacity=".9"/>
+</svg>
