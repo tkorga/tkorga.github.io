@@ -3,8 +3,15 @@
 import { useContact } from './ContactModal';
 
 /** "Get in touch" button that opens the contact form. */
-export default function GetInTouch({ className = '' }: { className?: string }) {
+export default function GetInTouch({ className = '', label }: { className?: string; label?: string }) {
   const openContact = useContact();
+  // with a label: a plain text link that opens the form (e.g. "Email")
+  if (label)
+    return (
+      <button type="button" onClick={openContact} className={`link-draw align-baseline text-[length:inherit] leading-[inherit] text-ink ${className}`}>
+        {label}
+      </button>
+    );
   return (
     <button
       type="button"

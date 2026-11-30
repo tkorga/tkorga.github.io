@@ -10,6 +10,10 @@ export type Area = { title: string; items: Proof[] };
 
 export type Quote = { text: string; name: string; role: string }; // exact words, with their permission
 
+export type SkillGroup = { label: string; items: string[] };
+
+export type Faq = { q: string; a: string };
+
 export const recruiters = {
   graduation: 'May 2027',
   degree: 'Computer Science, minor in Mathematics, Whitman College',
@@ -94,6 +98,25 @@ export const recruiters = {
       ],
     },
   ] as Area[],
+
+  skills: [
+    { label: 'Languages', items: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'Fortran'] },
+    { label: 'Frameworks & ML', items: ['React', 'Next.js', 'Node.js', 'Flask', 'Streamlit', 'Tailwind CSS', 'scikit-learn', 'Hugging Face', 'Pandas'] },
+    { label: 'Data & AI', items: ['Model evaluation', 'Prompt engineering', 'Tableau', 'Excel', 'User research'] },
+    { label: 'Tools', items: ['Git', 'Docker', 'PostgreSQL', 'REST APIs', 'Jupyter', 'Pytest', 'Figma'] },
+    { label: 'Platforms', items: ['macOS', 'Linux (Arch, EndeavourOS)', 'Windows'] },
+  ] as SkillGroup[],
+
+  // Only questions with answers Tigistu has given. Add more as they come.
+  faq: [
+    { q: 'When do you graduate?', a: 'May 2027, in Computer Science with a minor in Mathematics, from Whitman College.' },
+    { q: 'When can you start?', a: 'As soon as January 2027.' },
+    {
+      q: 'What kind of roles are you looking for?',
+      a: 'Software engineering, AI/ML, data analyst and research positions.',
+    },
+    { q: 'Internship or full-time?', a: 'Both. I’m open to internships and full-time roles.' },
+  ] as Faq[],
 
   // TODO(Tigistu): add quotes from managers, professors or clients (their exact words, with permission).
   // The section stays hidden while this list is empty.

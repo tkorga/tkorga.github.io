@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import GetInTouch from '@/components/GetInTouch';
-import { site } from '@/config/site';
+import { site, socials } from '@/config/site';
 import { recruiters as r } from '@/content/recruiters';
 
 const description = `Graduating ${r.graduation}. Open to software engineering, AI/ML, data analyst and research roles, starting ${r.start}.`;
@@ -18,6 +18,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 function Heading({ children, id }: { children: React.ReactNode; id: string }) {
   return (
     <h2 id={id} className="font-serif text-[19px] font-semibold leading-snug text-ink">
+      <span aria-hidden="true" className="mr-1.5 font-mono text-[14px] font-normal text-stone">
+        /
+      </span>
       {children}
     </h2>
   );
@@ -113,12 +116,74 @@ export default function RecruitersPage() {
           </section>
         )}
 
-        <section aria-labelledby="reach" className="mt-10 border-t border-hairline pt-7">
-          <Heading id="reach">Let’s talk</Heading>
-          <p className="mt-1.5 text-[15px] leading-[1.7] text-graphite">
-            Questions about my work, or want to set up a call? Send me a message.
+        <section aria-labelledby="skills" className="mt-10">
+          <Heading id="skills">Skills</Heading>
+          <dl className="mt-4 space-y-3">
+            {r.skills.map((g) => (
+              <div key={g.label} className="grid gap-1.5 sm:grid-cols-[150px_1fr] sm:gap-4">
+                <dt className="text-[12px] font-medium uppercase tracking-[0.12em] text-stone sm:pt-[5px]">{g.label}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {g.items.map((it) => (
+                      <li key={it} className="rounded-full border border-hairline px-2.5 py-[3px] text-[13px] text-ink">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[14px] leading-[1.6] text-graphite">
+            {r.degree}, {r.graduation}.
           </p>
-          <GetInTouch className="mt-4" />
+        </section>
+
+        <section aria-labelledby="contact-links" className="mt-10">
+          <Heading id="contact-links">Contact</Heading>
+          <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+            {socials
+              .filter((s) => s.id === 'github' || s.id === 'linkedin')
+              .map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} {...ext} className="link-draw text-ink">
+                    {s.label}
+                    <span aria-hidden="true"> ↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            <li>
+              <GetInTouch label="Email" />
+            </li>
+            <li>
+              <a href={site.resume.technical} {...ext} className="link-draw text-ink">
+                Résumé (PDF)<span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq" className="mt-10">
+          <Heading id="faq">FAQ</Heading>
+          <div className="mt-3 divide-y divide-hairline border-y border-hairline">
+            {r.faq.map((f) => (
+              <details key={f.q} className="group">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-[15px] text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden="true" className="font-mono text-[16px] text-stone transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="pb-3 pr-8 text-[15px] leading-[1.65] text-graphite">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p className="text-[15px] text-graphite">Something else? Send me a message.</p>
+            <GetInTouch />
+          </div>
         </section>
       </div>
     </div>
