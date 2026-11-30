@@ -17,6 +17,9 @@ export type Faq = { q: string; a: string };
 export const recruiters = {
   graduation: 'May 2027',
   degree: 'Computer Science, minor in Mathematics, Whitman College',
+  gpa: '3.50/4.00',
+  // TODO(Tigistu): booking link (e.g. Calendly). The "Book a call" link appears once this is set.
+  bookCall: '',
   lookingFor: 'Internships and full-time roles',
   start: 'January 2027',
 
@@ -109,13 +112,15 @@ export const recruiters = {
 
   // Only questions with answers Tigistu has given. Add more as they come.
   faq: [
-    { q: 'When do you graduate?', a: 'May 2027, in Computer Science with a minor in Mathematics, from Whitman College.' },
+    { q: 'When do you graduate?', a: 'May 2027, in Computer Science with a minor in Mathematics, from Whitman College (GPA 3.50/4.00).' },
     { q: 'When can you start?', a: 'As soon as January 2027.' },
+    { q: 'Available for summer 2027?', a: 'Yes.' },
     {
       q: 'What kind of roles are you looking for?',
       a: 'Software engineering, AI/ML, data analyst and research positions.',
     },
     { q: 'Internship or full-time?', a: 'Both. I’m open to internships and full-time roles.' },
+    { q: 'Open to relocating?', a: 'Yes, happy to relocate.' },
   ] as Faq[],
 
   // TODO(Tigistu): add quotes from managers, professors or clients (their exact words, with permission).

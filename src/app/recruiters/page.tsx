@@ -28,7 +28,7 @@ function Heading({ children, id }: { children: React.ReactNode; id: string }) {
 
 export default function RecruitersPage() {
   const facts = [
-    ['Graduating', `${r.graduation} · ${r.degree}`],
+    ['Graduating', `${r.graduation} · ${r.degree} · GPA ${r.gpa}`],
     ['Looking for', `${r.lookingFor} in software engineering, AI/ML, data analysis and research`],
     ['Can start', r.start],
   ];
@@ -135,7 +135,7 @@ export default function RecruitersPage() {
             ))}
           </dl>
           <p className="mt-4 text-[14px] leading-[1.6] text-graphite">
-            {r.degree}, {r.graduation}.
+            {r.degree}, {r.graduation}. GPA {r.gpa}.
           </p>
         </section>
 
@@ -156,6 +156,14 @@ export default function RecruitersPage() {
             <li>
               <GetInTouch label="Email" />
             </li>
+            {r.bookCall && (
+              <li>
+                <a href={r.bookCall} {...ext} className="link-draw text-ink">
+                  Book a call<span aria-hidden="true"> ↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
             <li>
               <a href={site.resume.technical} {...ext} className="link-draw text-ink">
                 Résumé (PDF)<span aria-hidden="true"> ↗</span>
