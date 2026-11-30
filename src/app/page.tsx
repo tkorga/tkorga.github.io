@@ -1,6 +1,6 @@
 import Contact from '@/components/Contact';
 import Hero from '@/components/Hero';
-import { ExperienceAndLeadership, JourneyAndBlog } from '@/components/Story';
+import { Experience, JourneyAndBlog, Leadership } from '@/components/Story';
 import Work from '@/components/Work';
 import { getListedPosts } from '@/lib/blog';
 
@@ -10,9 +10,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Experience />
       <Work />
       <JourneyAndBlog posts={posts} />
-      <ExperienceAndLeadership />
+      <Leadership />
       <Contact />
     </>
   );

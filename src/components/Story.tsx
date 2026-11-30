@@ -5,7 +5,7 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { experience, journey, leadership, type OrgMark as Mark } from '@/content/story';
 import { BLOG, type PostMeta } from '@/lib/blog-shared';
-import { Pair, SectionHead } from './Chapter';
+import Chapter, { Pair, SectionHead } from './Chapter';
 import OrgMark from './OrgMark';
 import Reveal, { EASE } from './Reveal';
 
@@ -30,13 +30,13 @@ function Entry({ title, meta, mark, children }: { title: string; meta: string; m
 }
 
 /** Shows `top` entries, with the rest behind a "See more" / "See less" toggle. */
-function Expandable({ top, rest }: { top: ReactNode[]; rest: ReactNode[] }) {
+function Expandable({ top, rest, listClass = '' }: { top: ReactNode[]; rest: ReactNode[]; listClass?: string }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const id = useId();
   return (
     <>
-      <ul>{top}</ul>
+      <ul className={listClass}>{top}</ul>
       <div id={id}>
       <AnimatePresence initial={false}>
         {open && (
@@ -46,7 +46,7 @@ function Expandable({ top, rest }: { top: ReactNode[]; rest: ReactNode[] }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="overflow-hidden border-t border-hairline pt-3.5"
+            className={`overflow-hidden border-t border-hairline pt-3.5 ${listClass}`}
           >
             {rest}
           </motion.ul>
@@ -135,39 +135,45 @@ export function JourneyAndBlog({ posts }: { posts: PostMeta[] }) {
   );
 }
 
-/** 03 Experience & Research (left) and 04 Leadership & Impact (right); each expands on its own. */
-export function ExperienceAndLeadership() {
+// two columns of entries on desktop (one on phones); rows start level and drop the dividers
+const GRID = 'md:grid md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-x-16 md:[&>li]:border-b-0 md:[&>li]:py-0';
+
+/** 02 Experience: full width, above Selected Work. */
+export function Experience() {
   const roles = experience.map((r) => (
     <Entry key={r.title + r.org} title={r.title} meta={`${r.org} · ${r.when}`} mark={r}>
       <p>{r.points.join(' ')}</p>
     </Entry>
   ));
+  return (
+    <Chapter id="experience" number="02" title="Experience">
+      <Reveal y={8}>
+        <Expandable
+          listClass={GRID}
+          top={roles.filter((_, i) => experience[i].featured)}
+          rest={roles.filter((_, i) => !experience[i].featured)}
+        />
+      </Reveal>
+    </Chapter>
+  );
+}
+
+/** 04 Leadership & Impact: full width, after My Journey and the blog. */
+export function Leadership() {
   const leads = leadership.map((l) => (
     <Entry key={l.org} title={l.role} meta={l.when ? `${l.org} · ${l.when}` : l.org} mark={l}>
       <p>{l.text}</p>
     </Entry>
   ));
   return (
-    <Pair>
-      <section id="experience" aria-labelledby="experience-title">
-        <SectionHead id="experience" number="03" title="Experience & Research" />
-        <Reveal y={8}>
-          <Expandable
-            top={roles.filter((_, i) => experience[i].featured)}
-            rest={roles.filter((_, i) => !experience[i].featured)}
-          />
-        </Reveal>
-      </section>
-
-      <section id="leadership" aria-labelledby="leadership-title">
-        <SectionHead id="leadership" number="04" title="Leadership & Impact" />
-        <Reveal y={8}>
-          <Expandable
-            top={leads.filter((_, i) => leadership[i].featured)}
-            rest={leads.filter((_, i) => !leadership[i].featured)}
-          />
-        </Reveal>
-      </section>
-    </Pair>
+    <Chapter id="leadership" number="04" title="Leadership & Impact">
+      <Reveal y={8}>
+        <Expandable
+          listClass={GRID}
+          top={leads.filter((_, i) => leadership[i].featured)}
+          rest={leads.filter((_, i) => !leadership[i].featured)}
+        />
+      </Reveal>
+    </Chapter>
   );
 }

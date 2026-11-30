@@ -122,7 +122,7 @@ function FlagshipProject({ p }: { p: Flagship }) {
 
 export default function Work() {
   return (
-    <Chapter id="work" number="02" title="Selected Work">
+    <Chapter id="work" number="03" title="Selected Work">
       <div>
         {flagships.map((p) => (
           <FlagshipProject key={p.slug} p={p} />
