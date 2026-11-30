@@ -13,7 +13,7 @@ const OWNER: Record<string, string> = { work: 'work', writing: 'blog', contact: 
 
 /**
  * Fixed top bar, always visible.
- * Desktop: one row. Phones: name, Résumé and theme toggle on top; the four section links below.
+ * Desktop: one row. Phones: name, Résumé and theme toggle on top; the section links below.
  */
 export default function Nav() {
   const [active, setActive] = useState('');
@@ -24,7 +24,7 @@ export default function Nav() {
   useEffect(() => {
     // on blog pages, Blog is the current item; the scroll tracking below is for the home page only
     if (!isHome) {
-      setActive(pathname.startsWith('/blog') ? 'blog' : '');
+      setActive(pathname.startsWith('/blog') ? 'blog' : pathname.startsWith('/recruiters') ? 'recruiters' : '');
       return;
     }
     let ticking = false;

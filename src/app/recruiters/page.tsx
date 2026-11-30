@@ -1,0 +1,126 @@
+import type { Metadata } from 'next';
+import GetInTouch from '@/components/GetInTouch';
+import { site } from '@/config/site';
+import { recruiters as r } from '@/content/recruiters';
+
+const description = `Graduating ${r.graduation}. Open to software engineering, AI/ML, data analyst and research roles, starting ${r.start}.`;
+
+export const metadata: Metadata = {
+  title: 'For recruiters',
+  description,
+  alternates: { canonical: '/recruiters/' },
+  openGraph: { type: 'website', title: `For recruiters · ${site.name}`, description, url: '/recruiters/' },
+  twitter: { card: 'summary_large_image', title: `For recruiters · ${site.name}`, description },
+};
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+function Heading({ children, id }: { children: React.ReactNode; id: string }) {
+  return (
+    <h2 id={id} className="font-serif text-[19px] font-semibold leading-snug text-ink">
+      {children}
+    </h2>
+  );
+}
+
+export default function RecruitersPage() {
+  const facts = [
+    ['Graduating', `${r.graduation} · ${r.degree}`],
+    ['Looking for', `${r.lookingFor} in software engineering, AI/ML, data analysis and research`],
+    ['Can start', r.start],
+  ];
+
+  return (
+    <div className="frame pb-12 pt-[calc(var(--nav-h)+32px)] md:pt-[calc(var(--nav-h)+48px)]">
+      <div className="max-w-[720px]">
+        <header>
+          <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-stone">For recruiters</p>
+          <h1 className="mt-1 font-serif text-[26px] font-semibold leading-tight text-ink md:text-[30px]">
+            Thanks for stopping by.
+          </h1>
+          <p className="mt-2 text-[15px] leading-[1.7] text-graphite">
+            Here is a quick overview of what I’ve worked on and what I’m looking for. Wherever I can, I’ve linked the
+            project or demo behind a claim, so you can check it yourself.
+          </p>
+        </header>
+
+        <section aria-label="Availability" className="mt-7">
+          <dl className="divide-y divide-hairline border-y border-hairline">
+            {facts.map(([k, v]) => (
+              <div key={k} className="grid gap-0.5 py-2.5 sm:grid-cols-[130px_1fr] sm:gap-4">
+                <dt className="text-[12px] font-medium uppercase tracking-[0.12em] text-stone sm:pt-[3px]">{k}</dt>
+                <dd className="text-[15px] leading-[1.6] text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]">
+            <a href={site.resume.technical} {...ext} className="link-draw text-ink">
+              Technical résumé<span aria-hidden="true"> ↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
+            <a href={site.resume.business} {...ext} className="link-draw text-ink">
+              Business résumé<span aria-hidden="true"> ↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="areas" className="mt-10">
+          <Heading id="areas">What I’m looking for</Heading>
+          <p className="mt-1.5 text-[15px] leading-[1.7] text-graphite">
+            Four areas I’d love to work in, each with the work behind it:
+          </p>
+          <div className="mt-5 space-y-7">
+            {r.areas.map((area) => (
+              <div key={area.title}>
+                <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink">{area.title}</h3>
+                <ul className="mt-2.5 space-y-2.5 border-l border-hairline pl-4">
+                  {area.items.map((item) => (
+                    <li key={item.name} className="text-[15px] leading-[1.65] text-graphite">
+                      <strong className="font-semibold text-ink">{item.name}</strong>: {item.text}
+                      {item.links && (
+                        <span className="ml-1 inline-flex flex-wrap gap-x-3">
+                          {item.links.map((l) => (
+                            <a key={l.href} href={l.href} {...ext} className="link-draw text-[14px] text-ink">
+                              {l.label}
+                              <span aria-hidden="true"> ↗</span>
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ))}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {r.quotes.length > 0 && (
+          <section aria-labelledby="quotes" className="mt-10">
+            <Heading id="quotes">What people I’ve worked with say</Heading>
+            <div className="mt-4 space-y-5">
+              {r.quotes.map((q) => (
+                <figure key={q.name} className="border-l border-hairline pl-4">
+                  <blockquote className="font-serif text-[17px] italic leading-[1.6] text-ink">“{q.text}”</blockquote>
+                  <figcaption className="mt-1.5 text-[13px] text-stone">
+                    {q.name}, {q.role}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section aria-labelledby="reach" className="mt-10 border-t border-hairline pt-7">
+          <Heading id="reach">Let’s talk</Heading>
+          <p className="mt-1.5 text-[15px] leading-[1.7] text-graphite">
+            Questions about my work, or want to set up a call? Send me a message.
+          </p>
+          <GetInTouch className="mt-4" />
+        </section>
+      </div>
+    </div>
+  );
+}

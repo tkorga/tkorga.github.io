@@ -75,4 +75,5 @@ export const nav = [
   { id: 'about', label: 'About', section: 'about' },
   { id: 'blog', label: 'Blog', href: '/blog/' },
   { id: 'contact', label: 'Contact', section: 'contact' },
+  { id: 'recruiters', label: 'Recruiters', href: '/recruiters/' },
 ] as const;

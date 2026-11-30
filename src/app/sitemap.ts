@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, changeFrequency: 'monthly', priority: 1 },
     { url: `${base}/blog/`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/recruiters/`, changeFrequency: 'monthly', priority: 0.8 },
     ...getPublishedPosts().map((p) => ({
       url: `${base}/blog/${p.slug}/`,
       lastModified: p.updated || p.date,
