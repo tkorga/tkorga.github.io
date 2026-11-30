@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { site, socials } from '@/config/site';
 import { ContactProvider } from '@/components/ContactModal';
-import DotField from '@/components/DotField';
 import Footer from '@/components/Footer';
 import Loader from '@/components/Loader';
 import Nav from '@/components/Nav';
@@ -69,7 +68,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to content
           </a>
           <Loader />
-          <DotField />
           <Nav />
           <main id="main" className="relative z-10">
             {children}
