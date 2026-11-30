@@ -51,7 +51,7 @@ export const site = {
 //  While this is '', the form says it isn't connected yet and shows the email address instead.
 // ---------------------------------------------------------------------
 export const contactForm = {
-  endpoint: '', // TODO(Tigistu): your Formspree form endpoint
+  endpoint: 'https://formspree.io/f/xzerlbyv',
 };
 
 export const email = 'korgat@whitman.edu';
