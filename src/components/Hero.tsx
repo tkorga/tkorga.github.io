@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/config/site";
 import SocialLinks from "./SocialLinks";
+import News from "./News";
 import { EASE } from "./Reveal";
 
 export default function Hero() {
@@ -25,7 +26,7 @@ export default function Hero() {
       aria-labelledby="hero-name"
       className="relative pb-6 pt-[calc(var(--nav-h)+28px)] md:pt-[calc(var(--nav-h)+48px)]"
     >
-      <div className="frame grid grid-cols-1 items-center gap-y-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-16">
+      <div className="frame grid grid-cols-1 items-center gap-y-6 md:items-start md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-16">
         {/* introduction: left on desktop, under the portrait on phones */}
         <div className="order-2 md:order-1">
           <motion.p {...rise(0.1)} className="text-[13px] text-stone">
@@ -91,6 +92,11 @@ export default function Hero() {
               ↓
             </span>
           </motion.a>
+
+          {/* phones: the news list sits after the introduction */}
+          <motion.div {...rise(1.4)} className="mt-8 md:hidden">
+            <News id="news-phone" />
+          </motion.div>
         </div>
 
         {/* portrait with the four icons directly beneath */}
@@ -116,6 +122,11 @@ export default function Hero() {
           </motion.div>
           <motion.div {...rise(0.9)} className="mt-2">
             <SocialLinks />
+          </motion.div>
+
+          {/* desktop: the news list sits under the portrait */}
+          <motion.div {...rise(1.2)} className="mt-8 hidden w-[300px] self-start md:block">
+            <News />
           </motion.div>
         </div>
       </div>
