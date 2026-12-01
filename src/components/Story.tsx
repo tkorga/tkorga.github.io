@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { experience, journey, leadership, type OrgMark as Mark } from '@/content/story';
+import { experience, journey, type OrgMark as Mark } from '@/content/story';
 import { BLOG, type PostMeta } from '@/lib/blog-shared';
 import Chapter, { Pair, SectionHead } from './Chapter';
 import OrgMark from './OrgMark';
@@ -152,26 +152,6 @@ export function Experience() {
           listClass={GRID}
           top={roles.filter((_, i) => experience[i].featured)}
           rest={roles.filter((_, i) => !experience[i].featured)}
-        />
-      </Reveal>
-    </Chapter>
-  );
-}
-
-/** 04 Leadership & Impact: full width, after My Journey and the blog. */
-export function Leadership() {
-  const leads = leadership.map((l) => (
-    <Entry key={l.org} title={l.role} meta={l.when ? `${l.org} · ${l.when}` : l.org} mark={l}>
-      <p>{l.text}</p>
-    </Entry>
-  ));
-  return (
-    <Chapter id="leadership" number="04" title="Leadership & Impact">
-      <Reveal y={8}>
-        <Expandable
-          listClass={GRID}
-          top={leads.filter((_, i) => leadership[i].featured)}
-          rest={leads.filter((_, i) => !leadership[i].featured)}
         />
       </Reveal>
     </Chapter>

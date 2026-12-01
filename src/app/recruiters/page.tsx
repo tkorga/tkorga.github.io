@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import GetInTouch from '@/components/GetInTouch';
 import { site, socials } from '@/config/site';
 import { recruiters as r } from '@/content/recruiters';
+import { leadership } from '@/content/story';
 
 const description = `Graduating ${r.graduation}. Open to software engineering, AI/ML, data analyst and research roles, starting ${r.start}.`;
 
@@ -98,6 +99,19 @@ export default function RecruitersPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="leadership" className="mt-10">
+          <Heading id="leadership">Leadership</Heading>
+          <ul className="mt-4 space-y-3 border-l border-hairline pl-4">
+            {leadership.map((l) => (
+              <li key={l.org}>
+                <p className="text-[15px] font-semibold leading-snug text-ink">{l.role}</p>
+                <p className="mt-0.5 text-[12px] text-stone">{l.when ? `${l.org} · ${l.when}` : l.org}</p>
+                <p className="mt-1 text-[15px] leading-[1.65] text-graphite">{l.text}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {r.quotes.length > 0 && (
