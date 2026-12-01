@@ -71,9 +71,7 @@ export type SocialId = (typeof socials)[number]['id'];
 // Top navigation, then the résumé (opens the PDF in a new tab).
 // `section` items scroll on the home page (and jump back to it from other pages); `href` items are pages.
 export const nav = [
-  { id: 'work', label: 'Work', section: 'work' },
   { id: 'about', label: 'About', section: 'about' },
   { id: 'blog', label: 'Blog', href: '/blog/' },
-  { id: 'contact', label: 'Contact', section: 'contact' },
-  { id: 'recruiters', label: 'Recruiters', href: '/recruiters/' },
+  { id: 'recruiters', label: 'For recruiters', href: '/recruiters/' },
 ] as const;
