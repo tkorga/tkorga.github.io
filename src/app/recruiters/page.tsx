@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import GetInTouch from '@/components/GetInTouch';
-import { site, socials } from '@/config/site';
+import { shareImage, site, socials } from '@/config/site';
 import { recruiters as r } from '@/content/recruiters';
 import { leadership } from '@/content/story';
 
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: 'For recruiters',
   description,
   alternates: { canonical: '/recruiters/' },
-  openGraph: { type: 'website', title: `For recruiters · ${site.name}`, description, url: '/recruiters/' },
-  twitter: { card: 'summary_large_image', title: `For recruiters · ${site.name}`, description },
+  openGraph: { type: 'website', images: [shareImage], title: `For recruiters · ${site.name}`, description, url: '/recruiters/' },
+  twitter: { card: 'summary_large_image', images: [shareImage.url], title: `For recruiters · ${site.name}`, description },
 };
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;

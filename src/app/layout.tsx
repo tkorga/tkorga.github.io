@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { site, socials } from '@/config/site';
+import { shareImage, site, socials } from '@/config/site';
 import { ContactProvider } from '@/components/ContactModal';
 import Footer from '@/components/Footer';
 import Loader from '@/components/Loader';
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     type: 'profile',
     title: site.name,
     description,
-    images: [{ url: '/img/profile.jpg', width: 480, height: 480, alt: `Portrait of ${site.name}` }],
+    images: [shareImage],
   },
-  twitter: { card: 'summary', title: site.name, description },
+  twitter: { card: 'summary_large_image', title: site.name, description, images: [shareImage.url] },
   icons: { icon: '/favicon.svg' },
 };
 

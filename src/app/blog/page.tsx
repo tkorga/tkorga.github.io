@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImage } from '@/config/site';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { BLOG, getListedPosts } from '@/lib/blog';
 
@@ -6,8 +7,8 @@ export const metadata: Metadata = {
   title: 'Connecting the Dots. Blog',
   description: BLOG.subtitle,
   alternates: { canonical: '/blog/' },
-  openGraph: { type: 'website', title: `${BLOG.name} · Tigistu Korga`, description: BLOG.subtitle, url: '/blog/' },
-  twitter: { card: 'summary_large_image', title: BLOG.name, description: BLOG.subtitle },
+  openGraph: { type: 'website', images: [shareImage], title: `${BLOG.name} · Tigistu Korga`, description: BLOG.subtitle, url: '/blog/' },
+  twitter: { card: 'summary_large_image', images: [shareImage.url], title: BLOG.name, description: BLOG.subtitle },
 };
 
 export default function BlogPage() {

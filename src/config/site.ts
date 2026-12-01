@@ -75,3 +75,11 @@ export const nav = [
   { id: 'blog', label: 'Blog', href: '/blog/' },
   { id: 'recruiters', label: 'For recruiters', href: '/recruiters/' },
 ] as const;
+
+// Link preview image for LinkedIn, iMessage, Slack, etc. (public/img/share-banner.jpg, 1200×630).
+export const shareImage = {
+  url: '/img/share-banner.jpg',
+  width: 1200,
+  height: 630,
+  alt: `${site.name}: Computer Science, Whitman College`,
+};
