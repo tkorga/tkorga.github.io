@@ -100,7 +100,7 @@ export default function Hero() {
         </div>
 
         {/* portrait with the four icons directly beneath */}
-        <div className="order-1 flex flex-col items-center md:order-2 md:pr-[4vw]">
+        <div className="order-1 flex flex-col items-center md:order-2">
           <motion.div
             initial={reduce ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
