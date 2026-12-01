@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A winding dotted trail climbs a hill to a flag at the top, while a smooth straight ramp beside it rises quickly and stops in mid-air, short of the summit">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe7da"/><stop offset="1" stop-color="#e6d9c4"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a77c"/><stop offset="1" stop-color="#9c7a55"/>
+    </linearGradient>
+    <linearGradient id="ramp" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9b45c"/><stop offset="1" stop-color="#f6dc9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- far hills -->
+  <path d="M0 640 C200 600 360 625 520 610 C700 592 820 630 1000 612 C1180 594 1340 625 1600 605 V900 H0Z" fill="#b89366" opacity=".45"/>
+  <!-- the hill to be climbed -->
+  <path d="M470 900 C660 700 830 470 1000 300 C1150 450 1330 680 1560 900 Z" fill="url(#land)"/>
+  <!-- the long way: a winding trail of dots up to the top -->
+  <g fill="#3b2f25">
+    <circle cx="640" cy="890" r="7.5"/><circle cx="673" cy="880" r="7.4"/><circle cx="706" cy="871" r="7.2"/><circle cx="740" cy="861" r="7.1"/><circle cx="773" cy="851" r="7.0"/><circle cx="806" cy="841" r="6.9"/><circle cx="839" cy="832" r="6.7"/><circle cx="872" cy="822" r="6.6"/><circle cx="905" cy="812" r="6.5"/><circle cx="922" cy="802" r="6.3"/><circle cx="890" cy="788" r="6.2"/><circle cx="858" cy="775" r="6.1"/><circle cx="826" cy="761" r="6.0"/><circle cx="794" cy="748" r="5.8"/><circle cx="762" cy="734" r="5.7"/><circle cx="750" cy="722" r="5.6"/><circle cx="783" cy="711" r="5.4"/><circle cx="815" cy="700" r="5.3"/><circle cx="848" cy="689" r="5.2"/><circle cx="881" cy="678" r="5.1"/><circle cx="914" cy="667" r="4.9"/><circle cx="947" cy="656" r="4.8"/><circle cx="951" cy="643" r="4.7"/><circle cx="920" cy="628" r="4.6"/><circle cx="890" cy="612" r="4.4"/><circle cx="859" cy="597" r="4.3"/><circle cx="828" cy="581" r="4.2"/><circle cx="833" cy="566" r="4.0"/><circle cx="865" cy="552" r="3.9"/><circle cx="896" cy="537" r="3.8"/><circle cx="927" cy="522" r="3.7"/><circle cx="959" cy="508" r="3.5"/><circle cx="962" cy="490" r="3.4"/><circle cx="934" cy="470" r="3.3"/><circle cx="906" cy="449" r="3.1"/><circle cx="882" cy="429" r="3.0"/><circle cx="909" cy="408" r="2.9"/><circle cx="937" cy="387" r="2.8"/><circle cx="964" cy="366" r="2.6"/><circle cx="992" cy="345" r="2.5"/>
+  </g>
+  <!-- flag at the summit -->
+  <g stroke="#3b2f25" stroke-linecap="round">
+    <path d="M1000 300 V222" stroke-width="4"/>
+  </g>
+  <path d="M1002 224 L1058 240 L1002 258 Z" fill="#3b2f25"/>
+  <!-- the shortcut: a smooth ramp that rises fast and ends in mid-air -->
+  <g stroke-linecap="round">
+    <path d="M150 880 L745 368" stroke="url(#ramp)" stroke-width="16"/>
+    <path d="M150 880 L745 368" stroke="#3b2f25" stroke-width="2" opacity=".35"/>
+    <path d="M300 751 V900 M440 631 V900" stroke="#3b2f25" stroke-width="3" opacity=".35"/>
+  </g>
+  <!-- a few dots falling from where the ramp stops -->
+  <g fill="#3b2f25" opacity=".55">
+    <circle cx="752" cy="410" r="4"/><circle cx="758" cy="452" r="3.2"/><circle cx="761" cy="490" r="2.5"/>
+  </g>
+  <!-- sun -->
+  <circle cx="300" cy="210" r="52" fill="#f3c77a" opacity=".9"/>
+</svg>

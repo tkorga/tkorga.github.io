@@ -7,8 +7,8 @@ category: Technology & AI
 author: Tigistu Korga
 date: 2026-11-30
 updated:
-cover:
-coverAlt:
+cover: /blog/the-cost-of-not-thinking.svg
+coverAlt: A winding dotted trail climbs a hill to a flag at the top, while a smooth straight ramp beside it rises quickly and stops in mid-air, short of the summit
 tags: [ai, education, learning]
 featured: false
 status: published
