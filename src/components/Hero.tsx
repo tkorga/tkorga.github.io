@@ -27,8 +27,8 @@ export default function Hero() {
       className="relative pb-6 pt-[calc(var(--nav-h)+28px)] md:pt-[calc(var(--nav-h)+48px)]"
     >
       <div className="frame">
-      {/* text and the portrait/Latest column sit close together, left-aligned with the rest of the page */}
-      <div className="grid grid-cols-1 items-center gap-y-6 md:items-start md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-12 lg:max-w-[1060px]">
+      {/* text on the left; portrait, icons and Latest in a narrow column beside it */}
+      <div className="grid grid-cols-1 items-center gap-y-6 md:items-start md:grid-cols-[minmax(0,1fr)_280px] md:gap-x-12">
         {/* introduction: left on desktop, under the portrait on phones */}
         <div className="order-2 md:order-1">
           <motion.p {...rise(0.1)} className="text-[13px] text-stone">
@@ -110,13 +110,13 @@ export default function Hero() {
             className="story-ring rounded-full p-[3px]"
           >
             <div className="rounded-full bg-paper p-[3px]">
-              <div className="relative h-[128px] w-[128px] overflow-hidden rounded-full bg-shade sm:h-[156px] sm:w-[156px] md:h-[200px] md:w-[200px] lg:h-[220px] lg:w-[220px]">
+              <div className="relative h-[108px] w-[108px] overflow-hidden rounded-full bg-shade sm:h-[124px] sm:w-[124px] md:h-[148px] md:w-[148px] lg:h-[160px] lg:w-[160px]">
                 <Image
                   src="/img/profile.jpg"
                   alt={`Portrait of ${site.name}`}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 220px, (min-width: 768px) 200px, 156px"
+                  sizes="(min-width: 1024px) 160px, (min-width: 768px) 148px, 124px"
                   className="object-cover"
                 />
               </div>

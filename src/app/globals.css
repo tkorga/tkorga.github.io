@@ -82,7 +82,8 @@ html.theme-fade *::after {
 @layer components {
   .frame {
     width: 100%;
-    max-width: 1680px;
+    /* one centered column for the whole site: 1060px of content plus the side gutters */
+    max-width: calc(1060px + 2 * var(--gutter));
     margin-inline: auto;
     padding-left: max(var(--gutter), env(safe-area-inset-left));
     padding-right: max(var(--gutter), env(safe-area-inset-right));
