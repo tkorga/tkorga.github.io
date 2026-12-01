@@ -26,7 +26,9 @@ export default function Hero() {
       aria-labelledby="hero-name"
       className="relative pb-6 pt-[calc(var(--nav-h)+28px)] md:pt-[calc(var(--nav-h)+48px)]"
     >
-      <div className="frame grid grid-cols-1 items-center gap-y-6 md:items-start md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-16">
+      <div className="frame">
+      {/* text and the portrait/Latest column sit close together, left-aligned with the rest of the page */}
+      <div className="grid grid-cols-1 items-center gap-y-6 md:items-start md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-12 lg:max-w-[1060px]">
         {/* introduction: left on desktop, under the portrait on phones */}
         <div className="order-2 md:order-1">
           <motion.p {...rise(0.1)} className="text-[13px] text-stone">
@@ -125,10 +127,11 @@ export default function Hero() {
           </motion.div>
 
           {/* desktop: the news list sits under the portrait */}
-          <motion.div {...rise(1.2)} className="mt-8 hidden w-[300px] self-start md:block">
+          <motion.div {...rise(1.2)} className="mt-8 hidden w-full self-start md:block">
             <News />
           </motion.div>
         </div>
+      </div>
       </div>
     </section>
   );
