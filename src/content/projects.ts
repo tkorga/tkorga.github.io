@@ -107,6 +107,33 @@ export const flagships: Flagship[] = [
     },
     note: 'Trained on 2014–15 sales. Not an appraisal.',
   },
+  {
+    slug: 'the-unwritten',
+    index: '04',
+    title: 'the unwritten.',
+    kicker: 'International students',
+    status: 'Live',
+    period: '2026',
+    lede: 'A free guide for F-1 international students looking for U.S. internships and jobs.',
+    problem: 'International students lose time on postings they can’t take, and the work rules for their visa are spread across government pages.',
+    approach:
+      'A static site with a step-by-step guide to on-campus work, CPT, OPT, STEM OPT and H-1B, a searchable directory of places that work for F-1 students, application tips, a glossary, and a form for suggesting new opportunities.',
+    impact: 'Written from my own experience as an international student from Ethiopia, so the next student starts with the rules and the right places to look.',
+    outcomes: ['5-stage work-authorization guide', '21 resources, searchable by category', 'Form for suggesting opportunities', 'Publicly deployed'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Formspree'],
+    links: [
+      { label: 'Visit the site', href: 'https://tkorga.github.io/the-unwritten/' },
+      { label: 'Source', href: 'https://github.com/tkorga/the-unwritten' },
+    ],
+    preview: {
+      kind: 'image',
+      src: '/img/the-unwritten.jpg',
+      alt: 'the unwritten. home page: the headline “Internships and jobs for students on an F-1 visa” beside a passport-style visa page with CPT approved, OPT and STEM OPT stamps',
+      width: 1600,
+      height: 900,
+    },
+    note: 'General guidance, not legal advice.',
+  },
 ];
 
 export type ArchiveItem = {

@@ -9,6 +9,11 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    when: 'Dec 2026',
+    text: 'Launched the unwritten., a free guide for international students on F-1 visas.',
+    link: { label: 'Visit the site', href: 'https://tkorga.github.io/the-unwritten/' },
+  },
+  {
     when: 'Nov 2026',
     text: 'Launched the King County House Price Estimator, a home-price model that shows an honest range.',
     link: { label: 'Try the demo', href: 'https://kc-house-price-estimator.streamlit.app' },
