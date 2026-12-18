@@ -148,6 +148,15 @@ export type ArchiveItem = {
 
 export const archive: ArchiveItem[] = [
   {
+    title: 'Curry Three-Point Clustering',
+    field: 'Machine learning · Class project',
+    period: 'Dec 2026',
+    status: 'Complete',
+    summary: 'Clustered 33,024 NBA three-point attempts into four shot types with K-Means, Ward and DBSCAN.',
+    detail: 'Stephen Curry takes about three times the league share of off-the-dribble threes and made 46.8% of them.',
+    href: 'https://github.com/tkorga/curry-three-point-clustering',
+  },
+  {
     title: 'Tabitha’s Closet',
     field: 'Community technology',
     period: 'Aug 2026 –',
