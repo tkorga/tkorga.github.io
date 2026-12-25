@@ -114,13 +114,18 @@ export const flagships: Flagship[] = [
     kicker: 'International students',
     status: 'Live',
     period: '2026',
-    lede: 'A free guide for F-1 international students looking for U.S. internships and jobs.',
+    lede: 'A free site where international students find scholarships worldwide and U.S. internships, research programs and fellowships they can actually apply to.',
     problem: 'International students lose time on postings they can’t take, and the work rules for their visa are spread across government pages.',
     approach:
-      'A static site with a step-by-step guide to on-campus work, CPT, OPT, STEM OPT and H-1B, a searchable directory of places that work for F-1 students, application tips, a glossary, and a form for suggesting new opportunities.',
+      'A multi-page static site built by a small Node generator, with no framework. Every listing shows whether international students can apply, the deadline and the official source it was checked against. A Python pipeline collects new scholarships, and a daily GitHub Action opens a pull request with passed deadlines and link checks for review.',
     impact: 'Written from my own experience as an international student from Ethiopia, so the next student starts with the rules and the right places to look.',
-    outcomes: ['5-stage work-authorization guide', '21 resources, searchable by category', 'Form for suggesting opportunities', 'Publicly deployed'],
-    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Formspree'],
+    outcomes: [
+      '145 scholarships in 30 countries, 79 checked against official pages',
+      '119 U.S. internships, research programs and fellowships with eligibility labels',
+      '48 employers with USCIS H-1B approval counts',
+      'CPT checklist, OPT date calculator and sponsorship guide',
+    ],
+    stack: ['JavaScript', 'Node.js', 'Python', 'GitHub Actions', 'GitHub Pages'],
     links: [
       { label: 'Visit the site', href: 'https://tkorga.github.io/the-unwritten/' },
       { label: 'Source', href: 'https://github.com/tkorga/the-unwritten' },
@@ -128,7 +133,7 @@ export const flagships: Flagship[] = [
     preview: {
       kind: 'image',
       src: '/img/the-unwritten.jpg',
-      alt: 'the unwritten. home page: the headline “Internships and jobs for students on an F-1 visa” beside a passport-style visa page with CPT approved, OPT and STEM OPT stamps',
+      alt: 'the unwritten. careers home page: the headline “Your next chapter is still unwritten.” with a search box, a Closing soon list of confirmed deadlines, and counts for scholarships, internships, research programs, fellowships and employers',
       width: 1600,
       height: 900,
     },
