@@ -32,7 +32,17 @@ export default function RecruitersPage() {
     ['Graduating', `${r.graduation} · ${r.degree} · GPA ${r.gpa}`],
     ['Looking for', `${r.lookingFor} in software engineering, AI/ML, data analysis and research`],
     ['Can start', r.start],
-  ];
+    [
+      'On GitHub',
+      <>
+        <a href={r.github.profile} {...ext} className="link-draw">
+          {r.github.contributions} contributions in the last year
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>{' '}
+        <span className="text-stone">(as of {r.github.asOf})</span>
+      </>,
+    ],
+  ] as const;
 
   return (
     <div className="frame pb-12 pt-[calc(var(--nav-h)+32px)] md:pt-[calc(var(--nav-h)+48px)]">

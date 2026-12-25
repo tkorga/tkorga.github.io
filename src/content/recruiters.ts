@@ -22,6 +22,8 @@ export const recruiters = {
   bookCall: 'https://calendly.com/tigistukorga/30min',
   lookingFor: 'Internships and full-time roles',
   start: 'January 2027',
+  // From the GitHub profile graph (public + private contributions). Fixed number: update it by hand.
+  github: { contributions: 204, asOf: 'December 2026', profile: 'https://github.com/tkorga' },
 
   areas: [
     {
